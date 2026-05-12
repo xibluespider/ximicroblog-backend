@@ -14,11 +14,13 @@
   "description": "",
   "dependencies": {
     "@types/express": "^5.0.6",
+    "cors": "^2.8.6",
     "express": "^5.2.1",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/cors": "^2.8.19",
     "@types/node": "^25.7.0",
     "eslint": "^10.3.0",
     "eslint-config-prettier": "^10.1.8",
