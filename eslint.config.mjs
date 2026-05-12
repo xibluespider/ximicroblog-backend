@@ -9,4 +9,5 @@ export default defineConfig(
   js.configs.recommended,
   tseslint.configs.recommended,
   eslintConfigPrettier,
+  { ignores: ["build"] },
 );
