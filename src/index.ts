@@ -9,7 +9,10 @@ const app = express();
 app.use(cors());
 app.use(clerkMiddleware());
 
-app.use("/ping", pingRoutes);
+if (process.env.NODE_ENV === "development") {
+  console.log("running in development mode");
+  app.use("/ping", pingRoutes);
+}
 
 const PORT = process.env.PORT || 3000;
 
