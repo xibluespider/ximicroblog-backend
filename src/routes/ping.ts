@@ -1,0 +1,25 @@
+import express, { type Request, type Response } from "express";
+import { clerkClient, getAuth } from "@clerk/express";
+
+const router = express.Router();
+
+router.get("/", (req: Request, res: Response) => {
+  res.json({ message: "pong" });
+});
+
+router.get("/whoami", async (req: Request, res) => {
+  const { userId, isAuthenticated } = getAuth(req);
+
+  if (!isAuthenticated) {
+    return res.status(401).json({ message: "User not authenticated" });
+  }
+
+  const user = await clerkClient.users.getUser(userId);
+
+  res.json({
+    message: `Hello, ${user.firstName}! Your user ID is ${userId}.`,
+    userDataFromClerk: user,
+  });
+});
+
+export default router;
