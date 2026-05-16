@@ -15,10 +15,13 @@ router.get("/whoami", async (req: Request, res) => {
   }
 
   const user = await clerkClient.users.getUser(userId);
+  const { firstName, lastName, fullName, emailAddresses } = user;
 
   res.json({
-    message: `Hello, ${user.firstName}! Your user ID is ${userId}.`,
-    userDataFromClerk: user,
+    firstName,
+    lastName,
+    fullName,
+    email: emailAddresses[0]?.emailAddress,
   });
 });
 
